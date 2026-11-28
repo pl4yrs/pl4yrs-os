@@ -8,9 +8,12 @@
 [[persist]]
 directory = "/etc/NetworkManager/system-connections"
 
-# sendspin player configuration.
+# Sendspin player configuration and state.
 [[persist]]
 file = "/etc/sendspin-cli.conf"
+
+[[persist]]
+directory = "/var/lib/sendspin-cli"
 
 # Runtime overrides for ap-fallback / mark-good.
 [[persist]]
