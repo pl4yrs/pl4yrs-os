@@ -9,6 +9,9 @@ name: Dev Release
 
 on:
   push:
+    branches: ["main"]
+  pull_request:
+    branches: ["main"]
   workflow_dispatch:
 
 concurrency:
@@ -78,7 +81,7 @@ jobs:
           retention-days: 14
 
       - name: Create prerelease
-        if: github.ref == 'refs/heads/main' || github.ref == 'refs/heads/feat/ci-and-image-versioning'
+        if: github.ref == 'refs/heads/main'
         uses: softprops/action-gh-release@efb35369e0ad2afab669f228072c1b0d510eae64 # 3.0.3
         with:
           tag_name: ${{ env.tag }}
