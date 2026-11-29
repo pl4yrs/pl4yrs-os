@@ -1,0 +1,1 @@
+description = "Boot-time ALSA default output resolution: writes an ephemeral /etc/asound.conf routing 'default' to the best available card"

@@ -1,0 +1,1 @@
+description = "First-boot customization: applies pl4yrs.txt from the FAT config partition once (hostname, Wi-Fi, SSH, audio HAT)"

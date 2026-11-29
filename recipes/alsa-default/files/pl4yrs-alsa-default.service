@@ -1,0 +1,13 @@
+[Unit]
+Description=pl4yrs ALSA default output resolution (boot catch-up)
+# The authoritative trigger is the udev rule, which fires exactly when cards
+# appear. This service exists solely to re-run the resolver once boot is far
+# enough along that the persisted /etc/pl4yrs bind mount (and thus a pinned
+# audio-output override) is guaranteed in place.
+
+[Service]
+Type=oneshot
+ExecStart=/usr/local/sbin/pl4yrs-alsa-default
+
+[Install]
+WantedBy=multi-user.target

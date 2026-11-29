@@ -6,7 +6,9 @@ Before=NetworkManager.service
 
 [Service]
 Type=oneshot
-ExecStart=/usr/sbin/iw reg set REGDOM_PLACEHOLDER
+# A runtime override written to /etc/pl4yrs/regdom (e.g. by first-boot
+# customization) wins over the image default.
+ExecStart=/bin/sh -c '/usr/sbin/iw reg set "$$(cat /etc/pl4yrs/regdom 2>/dev/null || echo REGDOM_PLACEHOLDER)"'
 ExecStart=/usr/sbin/rfkill unblock wifi
 RemainAfterExit=yes
 
