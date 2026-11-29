@@ -18,6 +18,12 @@ BUILD_VOLUME=${BUILD_VOLUME:-pl4yrs-rugix-build}
 CACHE_VOLUME=${CACHE_VOLUME:-rugix-build-cache}
 IMAGE=${RUGIX_BAKERY_IMAGE:-ghcr.io/rugix/rugix-bakery:v0.9.6}
 
+# Git-derived semver stamped into the image (system-build-info.json) and the
+# update bundle. Requires git metadata in the checkout. It falls back to
+# 0.0.0-dev.<timestamp>+nogit when unavailable.
+VERSION=$(scripts/version.sh 2>/dev/null || echo "0.0.0-dev.$(date -u +%Y%m%d%H%M)+nogit")
+echo ">>> Version: ${VERSION}"
+
 if [ "${1:-}" = "clean" ]; then
     docker volume rm "${BUILD_VOLUME}"
     echo ">>> Removed volume ${BUILD_VOLUME}"
@@ -48,7 +54,8 @@ for sys in "${SYSTEMS[@]}"; do
         -e RUGIX_HOST_PROJECT_DIR=/project \
         -e RUGIX_BAKERY_IMAGE="${IMAGE}" \
         "${IMAGE}" \
-        bake system "${sys}" --output "/project/build/${sys}"
+        bake system "${sys}" --output "/project/build/${sys}" \
+            --release-version "${VERSION}"
 
     docker run --rm -v "${BUILD_VOLUME}":/src:ro -v "$PWD/build":/dst \
         debian:trixie-slim \
