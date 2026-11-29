@@ -11,6 +11,8 @@ recipes = [
     "core/set-hostname",
     "core/persist-root-home",
     "core/ssh",
+    "core/pkg-upgrade",
+    "core/pkg-cleanup",
     # Placeholder provisioning page served on the fallback AP (10.42.0.1).
     "pl4yrs-web",
     "pl4yrs",
