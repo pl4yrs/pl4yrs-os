@@ -17,6 +17,8 @@ recipes = [
     "ap-fallback",
     "mark-good",
     "persistence",
+    "first-boot",
+    "alsa-default",
     "timesync",
 ]
 

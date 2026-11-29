@@ -1,0 +1,14 @@
+[Unit]
+Description=pl4yrs first-boot customization (pl4yrs.txt on the config partition)
+# Before NetworkManager so a provisioned Wi-Fi profile exists on first connect;
+# before ssh so ssh=off is in place when sshd evaluates its start condition.
+Before=NetworkManager.service ssh.service
+After=local-fs.target
+ConditionPathExists=!/etc/pl4yrs/.first-boot-done
+
+[Service]
+Type=oneshot
+ExecStart=/usr/local/sbin/pl4yrs-first-boot.sh
+
+[Install]
+WantedBy=multi-user.target

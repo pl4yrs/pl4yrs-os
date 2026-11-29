@@ -1,0 +1,4 @@
+# Re-resolve the ALSA default output whenever a sound card appears or
+# disappears. Fires exactly when /proc/asound/cards changes, so card probing
+# order/timing is irrelevant.
+SUBSYSTEM=="sound", KERNEL=="card[0-9]*", RUN+="/usr/local/sbin/pl4yrs-alsa-default"

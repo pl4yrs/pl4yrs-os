@@ -104,6 +104,69 @@ rugix-ctrl state reset
     on the FAT config partition (first partition, mountable on any computer),
     then boot.
 
+## First-boot customization (`pl4yrs.txt`)
+
+After flashing, the first partition of the SD card (FAT, mountable on any
+computer) can hold a `pl4yrs.txt` file that personalizes the device on first
+boot. This follow the same pattern as Raspberry Pi OS customization.
+It's applied exactly once.
+
+```
+# Example pl4yrs.txt — key=value, '#' comments, values may contain spaces.
+hostname=pl4yrs-livingroom
+wifi_ssid=MyNetwork
+wifi_psk=secret passphrase here
+wifi_country=IT
+ssh=on
+ssh_authorized_key=ssh-ed25519 AAAA... you@host
+audio_device=digiampplus
+```
+
+Keys:
+
+- `hostname` — written to `/etc/hostname` + `/etc/hosts` (persisted).
+- `wifi_ssid` / `wifi_psk` — provisions Wi-Fi directly (no AP fallback needed);
+  the profile survives reboots and updates.
+- `wifi_country` — Wi-Fi regulatory domain override (persisted).
+- `ssh=off` — disables sshd (persisted). Default is on.
+- `ssh_authorized_key` — appended to root's `authorized_keys`.
+- `audio_device` — friendly HAT name from `/usr/share/pl4yrs/audio-devices.conf`
+  (`digiampplus`, `hifiberry-amp`, `hifiberry-dacplus`, `iqaudio-dacplus`,
+  `rpi-dacplus`). Unknown values pass through as raw `dtoverlay=<value>`.
+  Overlay lines are written to `pl4yrs-user.txt` on the config partition,
+  included from `config.txt`. Firmware reads them at boot time, so the
+  device **reboots once automatically** when they change.
+
+`pl4yrs-user.txt` is *the* runtime source of truth for boot/overlay config —
+safe to edit by hand (remount the partition rw first).
+Editing it after first boot has no effect. A factory reset restores
+fresh-flash behavior. After a factory reset `pl4yrs.txt` applies again.
+
+## Audio output routing
+
+A udev rule re-runs the `pl4yrs-alsa-default` resolver whenever a sound card
+appears or disappears. The resolver
+writes an ephemeral `/etc/asound.conf` pointing ALSA's system-wide `default`
+at the best available output card, by card name. Resolution order:
+
+1. `/etc/pl4yrs/audio-output` (persisted override): a card id string (as in
+   `aplay -l`, e.g. `IQaudIODAC`) pins the default to that card. `onboard`
+   opts out and keeps the natural default. A pinned card that is absent
+   falls back to auto, so removing a HAT never leaves the device with a broken configuration.
+2. auto: the first non-onboard playback card: a configured HAT or USB DAC
+   becomes the default with zero state.
+3. only onboard audio present: no `asound.conf` is written.
+
+Consequences:
+
+- `sendspin-cli` (and anything else using plain `default`) plays through the
+  HAT with zero configuration; onboard audio stays present and is still
+  reachable explicitly, e.g. `plughw:CARD=Headphones`.
+- Never edit `/etc/asound.conf` by hand — it is regenerated on every boot and
+  card change. Edit `/etc/pl4yrs/audio-output` instead, then reboot (or re-run
+  `/usr/local/sbin/pl4yrs-alsa-default`).
+- Onboard audio is deliberately *not* disabled.
+
 ## Fallback AP
 
 If no Ethernet connection is detected, after a timeout of ~60 seconds the system
