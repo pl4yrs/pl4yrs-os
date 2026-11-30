@@ -29,3 +29,7 @@ file = "/etc/hosts"
 # Persistent journal
 [[persist]]
 directory = "/var/log/journal"
+
+# Alsa mixer state
+[[persist]]
+directory = "/var/lib/alsa"

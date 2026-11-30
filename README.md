@@ -10,12 +10,12 @@ OTA-updatable Linux image shipping based on the awesome Rugix project.
 - `layers/customized.toml`. Uses `core/debian-trixie` (bootstrapped) +
   `core/rpi-debian-setup` (RPi kernel/firmware via the Raspberry Pi apt repo)
   + recipe list + parameters.
-- `mixins/development.toml`. Defines dev-only extras: `core/ssh` with embedded keys
-  and `dev-tools` (tmux, vim).
+- `mixins/development.toml`. Defines dev-only extras: `core/ssh` with embedded keys,
+  `dev-tools` (tmux, vim), and `dev-logging` (verbose backend logs).
 - `recipes/`. Configures `pl4yrs` (service user + sendspin-cli, pl4yrs-backend and
   pl4yrs-tui debs), `ap-fallback` (hostapd provisioning hotspot, adaptive delay),
   `pl4yrs-web` (placeholder page to test the AP fallback), `dev-tools` (debug
-  packages, dev mixin only).
+  packages, dev mixin only), `dev-logging` (backend debug logging, dev mixin only).
 - `run-bakery`. Stock Rugix Bakery wrapper (`RUGIX_BAKERY_IMAGE=v0.9.6`).
 
 ### pl4yrs debs
@@ -45,7 +45,7 @@ Systems:
 - `rpi-uboot-arm64` (production — sshd but no keys, no debug tools)
 and
 - `rpi-uboot-arm64-dev` (adds the `development` mixin: SSH keys, tmux,
-vim, dotfiles).
+vim, dotfiles, verbose backend logging).
 
 Artifacts: `build/<system>/` — `system.img` / `system.img.xz` (flash),
 `system.rugixb` (OTA bundle, unsigned), `system.rugixb-hash`, SBOMs.

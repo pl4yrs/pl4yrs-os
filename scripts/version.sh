@@ -32,7 +32,9 @@ base=$(git describe --tags --abbrev=0 2>/dev/null || echo "v0.0.0")
 base=$(strip_v "$base")
 
 # Dev builds lead toward the next patch release of the base version.
-if printf '%s' "$base" | grep -qE '^[0-9]+\.[0-9]+\.[0-9]+$'; then
+if printf '%s' "$base" | grep -qE '^[0-9]+\.[0-9]+\.[0-9]+-'; then
+    base="${base%%-*}"
+elif printf '%s' "$base" | grep -qE '^[0-9]+\.[0-9]+\.[0-9]+$'; then
     major="${base%%.*}"
     minor_patch="${base#*.}"
     minor="${minor_patch%%.*}"
