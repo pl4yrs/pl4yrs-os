@@ -1,0 +1,5 @@
+# Rpi3 needs uboot
+
+recipes = [
+    "core/rpi-uboot-setup",
+]
