@@ -1,11 +1,13 @@
 # Development only additions:
 # - authorized SSH keys (mine).
 # - helpful tooling (tmux, vim, and more in the future).
+# - verbose pl4yrs-backend logging.
 # NOT included in production builds
 
 recipes = [
     "core/ssh",
     "dev-tools",
+    "dev-logging",
 ]
 
 [parameters."core/ssh"]
