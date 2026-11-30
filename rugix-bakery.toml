@@ -13,6 +13,7 @@ mixins = ["rpi-uboot-boot"]
 layer = "customized"
 architecture = "arm64"
 target = "rpi-tryboot"
+mixins = ["tryboot-audio-config"]
 
 # Development variant: adds the "development" mixin (SSH with embedded
 # keys, debug tools).
@@ -26,4 +27,4 @@ mixins = ["rpi-uboot-boot", "development"]
 layer = "customized"
 architecture = "arm64"
 target = "rpi-tryboot"
-mixins = ["development"]
+mixins = ["tryboot-audio-config", "development"]

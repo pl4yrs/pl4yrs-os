@@ -1,0 +1,2 @@
+description = "Enable onboard audio in firmware boot configuration"
+after = ["core/rpi-debian-setup"]
