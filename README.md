@@ -133,11 +133,11 @@ Keys:
 - `audio_device` — friendly HAT name from `/usr/share/pl4yrs/audio-devices.conf`
   (`digiampplus`, `hifiberry-amp`, `hifiberry-dacplus`, `iqaudio-dacplus`,
   `rpi-dacplus`). Unknown values pass through as raw `dtoverlay=<value>`.
-  Overlay lines are written to `pl4yrs-user.txt` on the config partition,
+  Overlay lines are written to `config-user.txt` on the config partition,
   included from `config.txt`. Firmware reads them at boot time, so the
   device **reboots once automatically** when they change.
 
-`pl4yrs-user.txt` is *the* runtime source of truth for boot/overlay config —
+`config-user.txt` is *the* runtime source of truth for boot/overlay config —
 safe to edit by hand (remount the partition rw first).
 Editing it after first boot has no effect. A factory reset restores
 fresh-flash behavior. After a factory reset `pl4yrs.txt` applies again.

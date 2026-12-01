@@ -1,0 +1,2 @@
+description = "Firmware boot configuration: onboard audio, user boot config (config-user.txt) include + placeholder, tryboot boot-slot mirroring"
+after = ["core/rpi-debian-setup"]

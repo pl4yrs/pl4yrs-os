@@ -1,0 +1,2 @@
+# pl4yrs user/boot configuration — written by first-boot or the backend/TUI.
+# Referenced from config.txt via 'include'.

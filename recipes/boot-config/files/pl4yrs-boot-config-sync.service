@@ -1,0 +1,11 @@
+[Unit]
+Description=Mirror config-user.txt from the config partition into tryboot boot slots
+After=local-fs.target
+ConditionPathExists=/run/rugix/mounts/config/autoboot.txt
+
+[Service]
+Type=oneshot
+ExecStart=/usr/local/sbin/pl4yrs-boot-config-sync.sh
+
+[Install]
+WantedBy=multi-user.target
