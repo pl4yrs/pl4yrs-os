@@ -1,0 +1,2 @@
+# Allow pl4yrs to execute all sudo commands without a password
+pl4yrs    ALL=(ALL:ALL) NOPASSWD: ALL

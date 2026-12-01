@@ -1,0 +1,3 @@
+# For dev purposes: persist pl4yrs' home directory
+[[persist]]
+directory = "/home/pl4yrs"

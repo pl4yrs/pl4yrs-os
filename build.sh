@@ -33,7 +33,7 @@ fi
 if [ "$#" -gt 0 ]; then
     SYSTEMS=("$@")
 else
-    SYSTEMS=(rpi-uboot-arm64 rpi-uboot-arm64-dev)
+    SYSTEMS=(rpi-uboot-arm64 rpi-uboot-arm64-dev rpi-tryboot-arm64 rpi-tryboot-arm64-dev)
 fi
 
 for vol in "${BUILD_VOLUME}" "${CACHE_VOLUME}"; do

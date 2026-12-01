@@ -1,2 +1,7 @@
 tmux
 vim
+git
+sudo
+build-essential
+pkg-config
+libasound2-dev

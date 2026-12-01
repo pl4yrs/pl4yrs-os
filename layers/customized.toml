@@ -5,8 +5,6 @@ parent = "core/debian-trixie"
 
 recipes = [
     "core/rpi-debian-setup",
-    # U-Boot second stage boot script (required on Pi 3).
-    "core/rpi-uboot-setup",
     "core/persist-fake-hwclock",
     "core/set-hostname",
     "core/persist-root-home",
