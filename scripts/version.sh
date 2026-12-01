@@ -18,7 +18,8 @@ tag_mode=0
 
 strip_v() { printf '%s' "${1#v}"; }
 
-if exact=$(git describe --tags --exact-match 2>/dev/null); then
+if exact=$(git describe --tags --exact-match 2>/dev/null) \
+    && [ -z "$(git status --porcelain 2>/dev/null)" ]; then
     version=$(strip_v "$exact")
     if [ "$tag_mode" -eq 1 ]; then
         printf '%s\n' "$exact"
