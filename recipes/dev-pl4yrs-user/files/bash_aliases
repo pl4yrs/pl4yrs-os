@@ -1,0 +1,6 @@
+# Helpful aliases for the pl4yrs user
+
+# Install stable rust toolchain
+alias rust-build-install="curl --proto '=https' --tlsv1.2 -fsSL https://sh.rustup.rs | sh -s -- -y --profile minimal --default-toolchain stable"
+
+alias clone-all="mkdir -p ${HOME}/src && cd ${HOME}/src && git clone git@github.com:pl4yrs/pl4yrs && git clone git@github.com:piffio/sendspin-rs"

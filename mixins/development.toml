@@ -8,6 +8,7 @@ recipes = [
     "core/ssh",
     "dev-tools",
     "dev-logging",
+    "dev-pl4yrs-user",
 ]
 
 [parameters."core/ssh"]
