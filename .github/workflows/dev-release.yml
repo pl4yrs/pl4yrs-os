@@ -80,6 +80,17 @@ jobs:
           docker volume rm -f rugix-build-cache || true
           df -h /
 
+      - name: Sign update bundle
+        env:
+          UPDATE_SIGNER_CRT: ${{ secrets.UPDATE_SIGNER_CRT }}
+          UPDATE_SIGNER_KEY: ${{ secrets.UPDATE_SIGNER_KEY }}
+        run: |
+          SIGNING_DIR="$(mktemp -d)"
+          trap 'rm -rf "${SIGNING_DIR}"' EXIT
+          (umask 077; printf '%s\n' "${UPDATE_SIGNER_CRT}" > "${SIGNING_DIR}/signer.crt")
+          (umask 077; printf '%s\n' "${UPDATE_SIGNER_KEY}" > "${SIGNING_DIR}/signer.key")
+          scripts/sign-bundle.sh "build/${{ matrix.system }}/system.rugixb" "${SIGNING_DIR}"
+
       - name: Compress flashable image
         run: xz -T0 "build/${{ matrix.system }}/system.img"
 

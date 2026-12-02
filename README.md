@@ -47,8 +47,8 @@ and
 - `rpi-uboot-arm64-dev` (adds the `development` mixin: SSH keys, tmux,
 vim, dotfiles, verbose backend logging).
 
-Artifacts: `build/<system>/` — `system.img` / `system.img.xz` (flash),
-`system.rugixb` (OTA bundle, unsigned), `system.rugixb-hash`, SBOMs.
+Artifacts: `build/<system>/` - `system.img` / `system.img.xz` (flash),
+`system.rugixb` (OTA bundle, signed when signer material is present), `system.rugixb-hash`, SBOMs.
 
 ## Flash / update on device
 
@@ -56,8 +56,15 @@ Once a new image is built, you can either flash it to an SD or scp it
 over to your device, and run there in-place upgrade process.
 
 ```bash
-# OTA (unsigned bundle, dev only)
+# When using an official OTA, this one is signed and the bundle is automatically
+# verified by rugix-ctrl before installing.
+rugix-ctrl update install system.rugixb
+
+# If you're using a pre-0.0.1 image (very unlikely) or you're baking your
+# own unsigned image (much more likely), you'll have to tell rugix-ctrl to
+# skip signature checking.
 rugix-ctrl update install --insecure-skip-bundle-verification system.rugixb
+
 # Once completed it reboots into the new (provisional) system.
 # pl4yrs-mark-good.service then polls pl4yrs-backend + sendspin-cli + the
 # backend /health endpoint.
