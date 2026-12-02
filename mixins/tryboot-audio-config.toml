@@ -1,5 +1,0 @@
-# Rpi4 / Rpi5 headphone device is off by default
-
-recipes = [
-    "boot-audio-config",
-]

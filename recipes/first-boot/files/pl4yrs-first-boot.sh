@@ -9,13 +9,13 @@
 #   hostname, wifi_ssid, wifi_psk, wifi_country, ssh (on|off),
 #   ssh_authorized_key, audio_device
 #
-# Boot-file changes (config.txt / pl4yrs-user.txt) only apply at firmware
+# Boot-file changes (config.txt / config-user.txt) only apply at firmware
 # time, so the device reboots once if they were modified.
 set -u
 
 CONFIG_MOUNT=/run/rugix/mounts/config
 TXT="${CONFIG_MOUNT}/pl4yrs.txt"
-USER_CFG=pl4yrs-user.txt
+USER_CFG=config-user.txt
 MARKER=/etc/pl4yrs/.first-boot-done
 TABLE=/usr/share/pl4yrs/audio-devices.conf
 
@@ -127,24 +127,28 @@ if [ -n "$audio_device" ]; then
         echo "# pl4yrs user/boot configuration — written by first-boot or the"
         echo "# backend/TUI. Referenced from config.txt via 'include'."
         printf '%s\n' "${lines//;/$'\n'}"
-    } > /tmp/pl4yrs-user.txt.new
+    } > /tmp/${USER_CFG}.new
 
     mount -o remount,rw "$CONFIG_MOUNT" 2>/dev/null || log "WARNING: cannot remount config rw"
 
     # config.txt needs the include line exactly once.
-    if ! grep -q "^include ${USER_CFG}" "${CONFIG_MOUNT}/config.txt" 2>/dev/null; then
+    if [ -f "${CONFIG_MOUNT}/config.txt" ] \
+        && ! grep -q "^include ${USER_CFG}" "${CONFIG_MOUNT}/config.txt" 2>/dev/null; then
         echo "include ${USER_CFG}" >> "${CONFIG_MOUNT}/config.txt" \
             && boot_files_changed=1 \
             && log "added 'include ${USER_CFG}' to config.txt"
     fi
-    if ! cmp -s /tmp/pl4yrs-user.txt.new "${CONFIG_MOUNT}/${USER_CFG}" 2>/dev/null; then
-        cp /tmp/pl4yrs-user.txt.new "${CONFIG_MOUNT}/${USER_CFG}"
+    if ! cmp -s /tmp/${USER_CFG}.new "${CONFIG_MOUNT}/${USER_CFG}" 2>/dev/null; then
+        cp /tmp/${USER_CFG}.new "${CONFIG_MOUNT}/${USER_CFG}"
         boot_files_changed=1
         log "wrote ${USER_CFG}"
     fi
-    rm -f /tmp/pl4yrs-user.txt.new
+    rm -f /tmp/${USER_CFG}.new
     sync
     mount -o remount,ro "$CONFIG_MOUNT" 2>/dev/null || true
+
+    # Mirror into the firmware boot slots (tryboot only).
+    pl4yrs-boot-config-sync.sh || log "WARNING: boot config mirror failed"
 fi
 
 touch "$MARKER"
