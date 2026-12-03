@@ -22,4 +22,5 @@ docker run --rm \
     "${IMAGE}" \
     -c "rugix-bundler signatures sign '/work/${bundle_name}' \
             /signing/signer.crt /signing/signer.key '/work/.bundle.signed' \
+        && chmod 0644 /work/.bundle.signed \
         && mv '/work/.bundle.signed' '/work/${bundle_name}'"
