@@ -61,6 +61,13 @@ for sys in "${SYSTEMS[@]}"; do
         debian:trixie-slim \
         sh -c "rm -rf '/dst/${sys}' && cp -r '/src/build/${sys}' /dst/"
 
+    if [ -f secrets/update-signing/signer.key ] && [ -f secrets/update-signing/signer.crt ]; then
+        echo ">>> Signing update bundle for ${sys}"
+        scripts/sign-bundle.sh "build/${sys}/system.rugixb" secrets/update-signing
+    else
+        echo ">>> WARNING: no signer material in secrets/update-signing, bundle left UNSIGNED"
+    fi
+
     xz -kf -T0 "build/${sys}/system.img"
 
     # Prune rule workspaces + materialized trees

@@ -17,6 +17,7 @@ recipes = [
     "ap-fallback",
     "mark-good",
     "boot-config",
+    "update-signing",
     "persistence",
     "first-boot",
     "alsa-default",
