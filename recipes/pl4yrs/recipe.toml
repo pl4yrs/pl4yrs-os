@@ -4,7 +4,8 @@ description = "pl4yrs + sendspin-cli player packages"
 sendspin_url = { default = "https://github.com/pl4yrs/sendspin-cpp-cli-deb/releases/download/v1.0.1/sendspin-cli_1.0.1-1_arm64.deb", description = "URL of the sendspin-cli .deb to install." }
 sendspin_sha256 = { default = "4b29646ae4e363a237382a8056b4066b76cd59b24dfa8d6ff435e4f836150531", description = "SHA-256 of the sendspin-cli .deb." }
 system_size = { default = "2GiB", description = "A/B system partition capacity applied at first-boot bootstrap." }
-backend_deb_url = { default = "https://github.com/pl4yrs/pl4yrs/releases/download/v0.0.3/pl4yrs-backend_0.0.3-1_arm64.deb", description = "URL of the pl4yrs-backend .deb to install. Empty = use recipes/pl4yrs/files/pl4yrs-backend_*.deb (local dev builds)." }
-backend_deb_sha256 = { default = "28bd0bfebfbe29bf23df7b76a8cb3d12e8c84ba2cab48d0e048b7d52ea137eb3", description = "SHA-256 of the pl4yrs-backend .deb." }
-tui_deb_url = { default = "https://github.com/pl4yrs/pl4yrs/releases/download/v0.0.3/pl4yrs-tui_0.0.3-1_arm64.deb", description = "URL of the pl4yrs-tui .deb. Empty = use recipes/pl4yrs/files/pl4yrs-tui_*.deb (local dev builds)." }
-tui_deb_sha256 = { default = "8ea164f167bb3b09dda2fa4493ad3d8c68829355ca2a4138525fc2e7bc643b1f", description = "SHA-256 of the pl4yrs-tui .deb." }
+backend_deb_url = { default = "https://github.com/pl4yrs/pl4yrs/releases/download/v0.0.4/pl4yrs-backend_0.0.4-1_arm64.deb", description = "URL of the pl4yrs-backend .deb to install. Empty = use recipes/pl4yrs/files/pl4yrs-backend_*.deb (local dev builds)." }
+backend_deb_sha256 = { default = "a8c77e0e90d91afc1b773ebee4c07f32783c07b8275c66acd68cbf346b5e069b", description = "SHA-256 of the pl4yrs-backend .deb." }
+tui_deb_url = { default = "https://github.com/pl4yrs/pl4yrs/releases/download/v0.0.4/pl4yrs-tui_0.0.4-1_arm64.deb", description = "URL of the pl4yrs-tui .deb. Empty = use recipes/pl4yrs/files/pl4yrs-tui_*.deb (local dev builds)." }
+tui_deb_sha256 = { default = "b36f9beb4fa1f684d9eda993ff2909a7c4cf7955348f4f35cd08121458e93a8d", description = "SHA-256 of the pl4yrs-tui .deb." }
+update_channel = { default = "stable", description = "Default update channel written to /etc/pl4yrs/backend.toml (stable|prerelease). Overridden to prerelease in dev images by the dev-update-channel mixin recipe." }
