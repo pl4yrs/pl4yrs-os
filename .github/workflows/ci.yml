@@ -1,15 +1,17 @@
 name: Dev Release
 
-# Builds the development system images on every push and publishes them as a
-# GitHub prerelease carrying both the flashable image and the OTA update
-# bundle for each system family.
-#
-# Image builds happen on every branch.
-# Releases are created from main only.
+# Builds all system images (production + development) on every push and
+# publishes a GitHub release carrying both the flashable image and the OTA
+# update bundle for each system family.
+
+# Image builds happen on every branch. Releases are created from main and
+# from version tags: exact-tag builds (vX.Y.Z) become stable releases,
+# everything else becomes a prerelease.
 
 on:
   push:
     branches: ["main"]
+    tags: ["v*"]
   pull_request:
     branches: ["main"]
   workflow_dispatch:
@@ -60,6 +62,8 @@ jobs:
         system:
           - rpi-uboot-arm64-dev
           - rpi-tryboot-arm64-dev
+          - rpi-uboot-arm64
+          - rpi-tryboot-arm64
     steps:
       - name: Check out repo
         uses: actions/checkout@3d3c42e5aac5ba805825da76410c181273ba90b1 # v7.0.1
@@ -111,9 +115,9 @@ jobs:
           retention-days: 14
 
   release:
-    name: Publish prerelease
+    name: Publish release
     needs: [version, build]
-    if: github.ref == 'refs/heads/main' && github.event_name != 'pull_request'
+    if: (github.ref == 'refs/heads/main' || startsWith(github.ref, 'refs/tags/v')) && github.event_name != 'pull_request'
     runs-on: ubuntu-latest
     steps:
       - name: Download all system artifacts
@@ -134,12 +138,13 @@ jobs:
         with:
           tag_name: ${{ needs.version.outputs.tag }}
           name: ${{ needs.version.outputs.tag }}
-          prerelease: true
+          prerelease: ${{ contains(needs.version.outputs.version, '-dev') }}
           body: |
-            Development prerelease `${{ needs.version.outputs.version }}` of pl4yrs-os.
+            pl4yrs-os `${{ needs.version.outputs.version }}`.
 
             - `*rpi-uboot*` - Pi 3 family
             - `*rpi-tryboot*` - Pi 4/5 family
+            - `*-dev.*` - development images (embedded ssh keys, debug tools)
 
             - `*.rugixb` - OTA update bundle (`rugix-ctrl update install`)
             - `*.img.xz` - flashable SD card image
