@@ -135,8 +135,10 @@ Keys:
 - `wifi_ssid` / `wifi_psk` — provisions Wi-Fi directly (no AP fallback needed);
   the profile survives reboots and updates.
 - `wifi_country` — Wi-Fi regulatory domain override (persisted).
-- `ssh=off` — disables sshd (persisted). Default is on.
-- `ssh_authorized_key` — appended to root's `authorized_keys`.
+- `ssh=on` — enables sshd (persisted). Default is **off** in production
+  images; dev images ship with sshd enabled.
+- `ssh_authorized_key` — appended to root's `authorized_keys`. Also enables
+  sshd even without an explicit `ssh=on`.
 - `audio_device` — friendly HAT name from `/usr/share/pl4yrs/audio-devices.conf`
   (`digiampplus`, `hifiberry-amp`, `hifiberry-dacplus`, `iqaudio-dacplus`,
   `rpi-dacplus`). Unknown values pass through as raw `dtoverlay=<value>`.

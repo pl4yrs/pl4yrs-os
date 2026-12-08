@@ -50,3 +50,13 @@ install_pl4yrs_deb pl4yrs-tui \
     "${RECIPE_PARAM_TUI_DEB_URL}" "${RECIPE_PARAM_TUI_DEB_SHA256}"
 
 systemctl enable pl4yrs-backend.service
+
+# Bake-time update channel default for pl4yrs-backend. CLI/env on the device
+# still take precedence. Dev images overwrite this via dev-update-channel.
+case "${RECIPE_PARAM_UPDATE_CHANNEL}" in
+    stable|prerelease) ;;
+    *) echo "pl4yrs: invalid update_channel '${RECIPE_PARAM_UPDATE_CHANNEL}'" >&2; exit 1 ;;
+esac
+install -d -m 0755 /etc/pl4yrs
+printf '[update]\nchannel = "%s"\n' "${RECIPE_PARAM_UPDATE_CHANNEL}" > /etc/pl4yrs/backend.toml
+chmod 0644 /etc/pl4yrs/backend.toml
