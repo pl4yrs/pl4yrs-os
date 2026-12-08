@@ -101,9 +101,14 @@ if [ -n "$wifi_country" ]; then
 fi
 
 # --- SSH ---
+# sshd is gated on /etc/pl4yrs/ssh.enabled (off by default). An authorized
+# key implies the user means to use ssh even without an explicit ssh=on.
 if [ "$ssh" = "off" ]; then
     log "ssh: disabled"
-    touch /etc/pl4yrs/ssh.disabled
+    rm -f /etc/pl4yrs/ssh.enabled
+elif [ "$ssh" = "on" ] || [ -n "$ssh_key" ]; then
+    log "ssh: enabled"
+    touch /etc/pl4yrs/ssh.enabled
 fi
 if [ -n "$ssh_key" ]; then
     log "ssh: authorizing key"
