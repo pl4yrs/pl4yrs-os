@@ -15,6 +15,9 @@ file = "/etc/sendspin-cli.conf"
 [[persist]]
 directory = "/var/lib/sendspin-cli"
 
+[[persist]]
+directory = "/var/lib/pl4yrs-backend"
+
 # Runtime overrides for ap-fallback / mark-good.
 [[persist]]
 directory = "/etc/pl4yrs"

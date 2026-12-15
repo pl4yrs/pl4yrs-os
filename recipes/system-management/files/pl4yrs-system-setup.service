@@ -1,0 +1,16 @@
+[Unit]
+Description=Prepare isolated pl4yrs management state
+After=local-fs.target pl4yrs-first-boot.service
+Before=pl4yrs-backend.service pl4yrs-update-worker.service
+
+[Service]
+Type=oneshot
+ExecStart=/usr/local/sbin/pl4yrs-system-setup.sh
+RemainAfterExit=yes
+RuntimeDirectory=pl4yrs-system
+RuntimeDirectoryMode=0755
+RuntimeDirectoryPreserve=yes
+UMask=0027
+
+[Install]
+WantedBy=multi-user.target

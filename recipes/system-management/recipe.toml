@@ -1,0 +1,2 @@
+description = "Restricted system administration and persistent backend settings"
+dependencies = ["pl4yrs", "first-boot", "core/rugix-ctrl-daemon"]

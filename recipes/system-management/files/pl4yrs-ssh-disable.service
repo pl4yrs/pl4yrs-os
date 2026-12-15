@@ -1,0 +1,10 @@
+[Unit]
+Description=Disable pl4yrs SSH access
+Requires=pl4yrs-system-setup.service
+After=pl4yrs-system-setup.service
+
+[Service]
+Type=oneshot
+ExecStart=/usr/local/sbin/pl4yrs-ssh-control.sh disable
+TimeoutStartSec=45
+UMask=0077

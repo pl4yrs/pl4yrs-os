@@ -18,11 +18,23 @@ recipes = [
     "mark-good",
     "boot-config",
     "update-signing",
+    "core/rugix-ctrl-daemon",
+    "system-management",
     "persistence",
     "first-boot",
     "alsa-default",
     "timesync",
 ]
+
+[parameters."core/rugix-ctrl"]
+version = "v1.5.1"
+
+[parameters."core/rugix-ctrl-daemon"]
+dangerously_insecure = false
+factory_reset = false
+system_commit = false
+system_reboot = true
+app_lifecycle = false
 
 [parameters."core/set-hostname"]
 hostname = "pl4yrs"
