@@ -1,0 +1,16 @@
+polkit.addRule(function(action, subject) {
+    if (subject.user !== "pl4yrs" ||
+        action.id !== "org.freedesktop.systemd1.manage-units" ||
+        action.lookup("verb") !== "start") {
+        return polkit.Result.NOT_HANDLED;
+    }
+    var units = [
+        "pl4yrs-ssh-enable.service",
+        "pl4yrs-ssh-disable.service",
+        "pl4yrs-update-worker.service"
+    ];
+    if (units.indexOf(action.lookup("unit")) !== -1) {
+        return polkit.Result.YES;
+    }
+    return polkit.Result.NOT_HANDLED;
+});
