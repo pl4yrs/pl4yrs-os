@@ -77,6 +77,39 @@ Mark-good only acts on provisional boots and can be vetoed by creating
 `pl4yrs/no-mark-good` on the shared FAT config partition 
 Details can be tuned in `/etc/pl4yrs/mark-good.conf`.
 
+### Managed updates through the backend/TUI
+
+The images run the Rugix Ctrl daemon (`rugix-ctrl-daemon`), which mediates
+privileged operations for unprivileged clients through the `rugix-daemon`
+group. The backend and its update worker use it to drive updates from the
+TUI/API instead of manual root CLI invocations. See the pl4yrs repository
+README for the user-facing details.
+The daemon policy is deliberately narrow:
+
+- update installation and `system reboot` are allowed;
+- insecure verification overrides, factory reset, system commit and app
+  lifecycle are all disabled. A compromised backend cannot install unsigned
+  or downgraded-to-insecure content, and the root `pl4yrs-mark-good` service
+  alone decides whether a provisional boot is committed.
+
+Equivalently to the manual flow above, the managed flow stages a bundle into
+the spare slot *without* touching boot selection (`update install --reboot no`)
+and only later selects and reboots into it (`system reboot --spare`), so the
+reboot timing can follow the playback-aware policy.
+
+System administration state is split by ownership:
+
+- `/etc/pl4yrs` stays root-owned — `mark-good.conf` is sourced as shell by a
+  root service and must never be backend-writable
+- `/etc/pl4yrs/backend.d` holds backend-owned runtime preferences (update
+  channel/mode) and `/var/lib/pl4yrs-backend` holds update operation state,
+  both owned by the unprivileged `pl4yrs` user
+- SSH enable/disable goes through fixed root-owned oneshot units
+  (`pl4yrs-ssh-enable/disable.service`, authorized for the `pl4yrs` user via
+  an exact-unit polkit rule) which manage the existing
+  `/etc/pl4yrs/ssh.enabled` gate. No ssh keys are provisioned or removed. Enabling
+  the service is refused when no usable root authorized key exists.
+
 ## Persistence
 
 The root filesystem is read-only with a **discarded** overlay: every runtime
@@ -88,8 +121,10 @@ This has some implications:
   ephemeral. Those changes will be reverted on a reboot.
 - The **curated list** (in `recipes/persistence/files/pl4yrs.toml`)
   survives reboots *and* OTA updates: NetworkManager connections (Wi-Fi
-  provisioning), `/etc/sendspin-cli.conf`, `/etc/pl4yrs/`, `/etc/hostname`,
-  `/etc/hosts`, `/var/log/journal`. SSH host keys, `/root`, machine-id and the
+  provisioning), `/etc/sendspin-cli.conf`, `/etc/pl4yrs/` (including the
+  backend runtime preferences in `backend.d`), `/var/lib/pl4yrs-backend`
+  (update operation state), `/etc/hostname`, `/etc/hosts`,
+  `/var/log/journal`. SSH host keys, `/root`, machine-id and the
   fake-hwclock state persist natively.
 - Persisted paths are copied from the image **once, at first boot** — runtime
   contents then shadow newer image defaults forever.
