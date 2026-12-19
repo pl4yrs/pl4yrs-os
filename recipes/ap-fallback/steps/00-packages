@@ -1,6 +1,7 @@
 network-manager
 dnsmasq-base
 hostapd
+ethtool
 iw
 wpasupplicant
 rfkill

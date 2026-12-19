@@ -1,8 +1,12 @@
 [Unit]
-Description=Wi-Fi AP fallback for initial provisioning
+Description=Wi-Fi AP fallback connectivity monitor
 After=NetworkManager.service
 Wants=NetworkManager.service
 
 [Service]
-Type=oneshot
-ExecStart=/usr/local/sbin/pl4yrs-ap-fallback.sh
+ExecStart=/usr/local/sbin/pl4yrs-ap-fallbackd.sh
+Restart=always
+RestartSec=5s
+
+[Install]
+WantedBy=multi-user.target

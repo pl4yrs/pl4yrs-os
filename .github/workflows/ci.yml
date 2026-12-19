@@ -27,6 +27,12 @@ env:
   BAKERY_IMAGE: ghcr.io/rugix/rugix-bakery:v0.9.6
 
 jobs:
+  test-ap-fallback:
+    runs-on: ubuntu-latest
+    steps:
+      - uses: actions/checkout@3d3c42e5aac5ba805825da76410c181273ba90b1
+      - run: bash scripts/test-ap-fallback.sh
+
   version:
     name: Compute version
     runs-on: ubuntu-latest
@@ -49,7 +55,7 @@ jobs:
 
   build:
     name: Bake ${{ matrix.system }}
-    needs: version
+    needs: [version, test-ap-fallback]
     runs-on: ubuntu-26.04-arm
     if: |
       (github.event_name == 'pull_request' &&
