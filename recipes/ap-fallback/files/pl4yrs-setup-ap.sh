@@ -137,7 +137,7 @@ start() {
     chmod 0750 "$HOSTAPD_CTRL" 2>/dev/null || true
     rm -f "$HOSTAPD_PID" "$HOSTAPD_CTRL/wlan0" 2>/dev/null || true
 
-    if ! "$HOSTAPD" -B -P "$HOSTAPD_PID" /etc/hostapd/pl4yrs.conf; then
+    if ! "$HOSTAPD" -B -P "$HOSTAPD_PID" /etc/hostapd/pl4yrs.conf 9>&-; then
         error "hostapd failed to launch"
         cleanup_processes
         exit 1
@@ -153,7 +153,7 @@ start() {
     rm -f "$DNSMASQ_PID"
     if ! "$DNSMASQ" --interface=wlan0 --bind-interfaces \
         --dhcp-range=10.42.0.10,10.42.0.254,1h \
-        --pid-file="$DNSMASQ_PID"; then
+        --pid-file="$DNSMASQ_PID" 9>&-; then
         error "dnsmasq failed to start"
         cleanup_processes
         ip addr flush dev wlan0 2>/dev/null || true

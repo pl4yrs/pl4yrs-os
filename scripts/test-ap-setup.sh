@@ -115,6 +115,8 @@ run_setup start
 assert '[[ $(cat "$sandbox/actions") == *hostapd*dnsmasq* ]]'
 assert '[[ -s "$sandbox/state/hostapd.pid" && -s "$sandbox/state/dnsmasq.pid" ]]'
 assert '[[ $(cat "$sandbox/out") == *"provisioning hotspot enabled"* ]]'
+dnsmasq_pid=$(cat "$sandbox/state/dnsmasq.pid")
+assert '[[ ! -e "/proc/$dnsmasq_pid/fd/9" ]]'
 
 # hostapd must reach ENABLED; otherwise startup fails before dnsmasq starts.
 reset_case
