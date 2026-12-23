@@ -2,7 +2,7 @@
 set -u
 
 CONFIG=/etc/pl4yrs/ap-fallback.conf
-DEFAULT_CHECK_INTERVAL=10
+DEFAULT_CHECK_INTERVAL=60
 
 is_uint() {
     [[ $1 =~ ^(0|[1-9][0-9]{0,8})$ ]]

@@ -325,7 +325,7 @@ if timeout 1 bash "$sandbox/daemon" >/dev/null 2>&1; then exit 1; else rc=$?; fi
 echo 'CHECK_INTERVAL=invalid' > "$sandbox/config"
 : > "$sandbox/sleeps"
 if timeout 1 bash "$sandbox/daemon" >/dev/null 2>&1; then exit 1; else rc=$?; fi
-[[ $rc -eq 124 && $(cat "$sandbox/sleeps") = 10 ]]
+[[ $rc -eq 124 && $(cat "$sandbox/sleeps") = 60 ]]
 
 for script in "$root"/recipes/ap-fallback/files/*.sh; do bash -n "$script"; done
 install -m 0755 "$root"/recipes/ap-fallback/files/*.sh /usr/local/sbin/

@@ -3,7 +3,7 @@ description = "Wi-Fi AP fallback hotspot for initial provisioning (hostapd + dns
 [parameters]
 ap_retry_interval = { default = "300", description = "Seconds in hotspot mode before retrying saved Wi-Fi." }
 reconnect_window = { default = "60", description = "Seconds allowed for Wi-Fi recovery before restarting the hotspot." }
-check_interval = { default = "10", description = "Seconds between fallback connectivity checks." }
+check_interval = { default = "60", description = "Seconds between fallback connectivity checks." }
 wifi_country = { default = "IT", description = "Wi-Fi regulatory domain (ISO country code), required for AP mode." }
 unprovisioned_delay = { default = "30", description = "Seconds without connectivity before the AP appears when no Wi-Fi profile exists." }
 provisioned_delay = { default = "180", description = "Seconds without connectivity before the AP appears once a Wi-Fi profile exists." }

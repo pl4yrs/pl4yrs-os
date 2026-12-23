@@ -243,8 +243,8 @@ Tune `UNPROVISIONED_DELAY`, `PROVISIONED_DELAY`, `BOOT_GRACE`,
 `DRIVER_RECOVERY_WINDOW`, `DRIVER_RESET_COOLDOWN`,
 `DRIVER_RESETS_BEFORE_REBOOT`, `RECOVERY_REBOOT_ENABLED`,
 `MAX_CONSECUTIVE_RECOVERY_REBOOTS`, and `ASSOC_DRIVER_FAILURE_THRESHOLD` in
-`/etc/pl4yrs/ap-fallback.conf`. `CHECK_INTERVAL` defaults to 10 seconds and can
-be raised (for example to 60) when slower reaction times are acceptable.
+`/etc/pl4yrs/ap-fallback.conf`. `CHECK_INTERVAL` defaults to 60 seconds and can
+be lowered (for example to 10) when faster reaction times are needed.
 
 - ESSID: `pl4yrs-setup`
 - Password: `pl4yrs-setup`
