@@ -213,8 +213,38 @@ Consequences:
 
 ## Fallback AP
 
-If no Ethernet connection is detected, after a timeout of ~60 seconds the system
-will activate a fallback AP over WiFI.
+Without Ethernet or Wi-Fi connectivity, the system activates a fallback AP.
+Provisioned devices wait 180 seconds; devices without saved Wi-Fi profiles wait
+30 seconds, subject to a 60-second boot grace period. Provisioned devices pause
+the hotspot every 5 minutes for a 60-second NetworkManager reconnect window,
+even when clients are connected. If recovery fails, the hotspot returns.
+Unprovisioned devices keep the hotspot available continuously.
+
+A single long-running `pl4yrs-ap-fallback.service` supervises the control loop,
+so routine checks do not repeatedly emit systemd start/finish messages.
+Hotspot startup is health-checked through the hostapd control interface: the
+service only becomes active after hostapd reports `ENABLED` and dnsmasq remains
+running. AP teardown is serialized through a shared lock before `wlan0` is
+returned to NetworkManager.
+
+If local evidence indicates that the Broadcom wireless driver/firmware is
+wedged (for example repeated brcmfmac timeout errors, repeated driver-level
+association failures, hotspot startup failure, or an active hotspot service
+without an enabled AP), the monitor enters expedited recovery. It resets the
+driver with `pl4yrs-wifi-reset.sh`, preferring the kernel brcmfmac debugfs bus
+reset and falling back to SDIO unbind/rebind. The reset is validated with a
+scan probe, after which NetworkManager gets a short recovery window. After
+three unsuccessful reset attempts the device reboots as a last resort. A
+persistent guard suppresses endless reboot loops, and successful connectivity
+clears that guard.
+
+Tune `UNPROVISIONED_DELAY`, `PROVISIONED_DELAY`, `BOOT_GRACE`,
+`AP_RETRY_INTERVAL`, `RECONNECT_WINDOW`, `CHECK_INTERVAL`,
+`DRIVER_RECOVERY_WINDOW`, `DRIVER_RESET_COOLDOWN`,
+`DRIVER_RESETS_BEFORE_REBOOT`, `RECOVERY_REBOOT_ENABLED`,
+`MAX_CONSECUTIVE_RECOVERY_REBOOTS`, and `ASSOC_DRIVER_FAILURE_THRESHOLD` in
+`/etc/pl4yrs/ap-fallback.conf`. `CHECK_INTERVAL` defaults to 10 seconds and can
+be raised (for example to 60) when slower reaction times are acceptable.
 
 - ESSID: `pl4yrs-setup`
 - Password: `pl4yrs-setup`
