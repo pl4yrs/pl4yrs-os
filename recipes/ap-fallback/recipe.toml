@@ -1,6 +1,15 @@
 description = "Wi-Fi AP fallback hotspot for initial provisioning (hostapd + dnsmasq)"
 
 [parameters]
+ap_retry_interval = { default = "300", description = "Seconds in hotspot mode before retrying saved Wi-Fi." }
+reconnect_window = { default = "60", description = "Seconds allowed for Wi-Fi recovery before restarting the hotspot." }
+check_interval = { default = "60", description = "Seconds between fallback connectivity checks." }
 wifi_country = { default = "IT", description = "Wi-Fi regulatory domain (ISO country code), required for AP mode." }
 unprovisioned_delay = { default = "30", description = "Seconds without connectivity before the AP appears when no Wi-Fi profile exists." }
 provisioned_delay = { default = "180", description = "Seconds without connectivity before the AP appears once a Wi-Fi profile exists." }
+driver_recovery_window = { default = "90", description = "Seconds allowed for connectivity recovery after a wireless driver reset." }
+driver_reset_cooldown = { default = "30", description = "Seconds between expedited wireless driver reset attempts." }
+driver_resets_before_reboot = { default = "3", description = "Unsuccessful wireless driver reset attempts before last-resort reboot." }
+recovery_reboot_enabled = { default = "1", description = "Whether wireless driver recovery may reboot as a last resort (1 or 0)." }
+max_consecutive_recovery_reboots = { default = "2", description = "Consecutive recovery reboots without connectivity before automatic reboots are suppressed." }
+assoc_driver_failure_threshold = { default = "5", description = "Repeated wpa_supplicant driver-association failures treated as local wireless driver damage." }
